@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>مدیریت | صدای گل محمد مجیدی</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--panel2:#1d1b16;--gold:#d6ad54;--gold2:#f0d58c;--text:#f6f1e7;--muted:#aaa18e;--line:#383126;--red:#e16b63;--green:#7bc69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292114 0,#0b0b0b 48%,#050505 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:20px 14px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px}
+h1{font-size:clamp(18px,4vw,25px);margin:0;color:var(--gold2)}.sub{font-size:12px;color:var(--muted);margin-top:6px}
+.btn{border:1px solid var(--gold);border-radius:10px;background:linear-gradient(135deg,#302512,#17130b);color:var(--gold2);padding:11px 15px;font-weight:bold}
+.btn.primary{background:linear-gradient(135deg,#d8b65f,#9c7429);color:#171107;border:0}.btn.danger{border-color:#87423d;color:#ffaaa3;background:#301715}.btn.ghost{border-color:var(--line);background:#181818;color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0005;margin-bottom:16px}
+.center{max-width:460px;margin:8vh auto}.center h2,.card h2{color:var(--gold2);font-size:19px;margin:0 0 15px}
+label{display:block;font-size:13px;color:var(--muted);margin:13px 0 7px}
+input,textarea,select{width:100%;border:1px solid #484032;border-radius:10px;background:#0d0d0d;color:var(--text);padding:12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}textarea{min-height:86px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.9}
+.status{padding:11px 13px;border-radius:10px;background:#211d13;color:var(--gold2);font-size:13px;margin:12px 0;line-height:1.8}.status.error{background:#2c1716;color:#ffaaa3}.status.ok{background:#13251b;color:#9be0b4}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stats{color:var(--muted);font-size:13px}
+.song{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.song:first-child{border-top:0}
+.song h3{font-size:15px;margin:0 0 7px;color:var(--gold2)}.meta{font-size:12px;color:var(--muted);line-height:1.8}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.chip{font-size:11px;padding:4px 8px;border:1px solid #54472e;border-radius:30px;color:#dfc47e}
+.songBtns{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.songBtns .btn{padding:8px 10px;font-size:12px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;background:#111;border:1px solid #393126;border-radius:9px;padding:9px;font-size:12px;color:var(--text)}.check input{width:auto;accent-color:var(--gold)}
+.hidden{display:none!important}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar input{flex:1;min-width:180px}.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#173021;color:#9be0b4}.pill.off{background:#34201b;color:#f0a49b}
+footer{text-align:center;color:#777;font-size:11px;padding:25px 0}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.song{grid-template-columns:1fr}.songBtns{justify-content:flex-start}.wrap{padding:12px 10px 35px}header{align-items:flex-start}.checks{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">♫</div><div><h1>صدای گل محمد مجیدی</h1><div class="sub">پنل مدیریت ترانه‌ها</div></div></div>
+ <button id="logoutBtn" class="btn ghost hidden">خروج مدیر</button>
+</header>
+
+<section id="loginView" class="card center">
+ <h2>ورود مدیر</h2>
+ <p class="hint">برای ورود، ایمیل و رمز عبور حساب مدیر Firebase را وارد کنید. رمز شما در این صفحه ذخیره نمی‌شود.</p>
+ <label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب Firebase">
+ <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
+ <div class="actions"><button id="loginBtn" class="btn primary">ورود امن</button></div>
+ <div id="loginMsg" class="status hidden" role="status"></div>
+</section>
+
+<section id="appView" class="hidden">
+ <div class="card">
+  <div class="topline"><h2 id="formTitle">افزودن ترانهٔ تازه</h2><span class="stats">مجموعهٔ Firestore: <b dir="ltr">songs</b></span></div>
+  <form id="songForm">
+   <input id="docId" type="hidden">
+   <div class="grid">
+    <div><label for="title">نام ترانه *</label><input id="title" required maxlength="180" placeholder="مثلاً دستاربندی"></div>
+    <div><label for="artist">نام هنرمند *</label><input id="artist" required maxlength="180" value="گل محمد مجیدی"></div>
+    <div class="full"><label for="audioUrl">لینک مستقیم MP3 *</label><input id="audioUrl" type="url" required placeholder="https://example.com/song.mp3" dir="ltr"></div>
+    <div class="full"><label for="imageUrl">لینک تصویر (اختیاری)</label><input id="imageUrl" type="url" placeholder="https://example.com/image.jpg" dir="ltr"></div>
+    <div class="full"><label for="description">توضیحات (اختیاری)</label><textarea id="description" placeholder="توضیح کوتاه دربارهٔ ترانه"></textarea></div>
+    <div class="full"><label>دسته‌بندی‌ها (یک یا چند مورد)</label><div id="categories" class="checks"></div></div>
+    <div class="full"><label class="check"><input id="published" type="checkbox" checked> نمایش این ترانه در سایت فعال باشد</label></div>
+   </div>
+   <div class="actions"><button id="saveBtn" type="submit" class="btn primary">ذخیره ترانه</button><button id="cancelEdit" type="button" class="btn ghost hidden">لغو ویرایش</button><button id="seedBtn" type="button" class="btn ghost">بررسی و افزودن دو ترانهٔ فعلی</button></div>
+  </form>
+  <div id="appMsg" class="status hidden" role="status"></div>
+  <p class="hint">فایل صوتی و تصویر فقط با لینک بیرونی ثبت می‌شوند؛ هیچ فایلی به Firebase Storage آپلود نمی‌شود. برای سازگاری با سایت فعلی، فیلدهای اصلی با نام‌های title، artist، audioUrl، imageUrl، description، categories و published ذخیره می‌شوند.</p>
+ </div>
+
+ <div class="card">
+  <div class="topline"><h2>فهرست ترانه‌ها</h2><span id="count" class="stats">در حال بارگذاری…</span></div>
+  <div class="bar"><input id="search" type="search" placeholder="جستجو بر اساس نام ترانه، هنرمند یا دسته‌بندی…"><button id="refreshBtn" class="btn ghost">تازه‌سازی</button></div>
+  <div id="songList" style="margin-top:12px"></div>
+ </div>
+</section>
+<footer>مدیریت سایت صدای گل محمد مجیدی · اتصال مستقیم به Firebase Firestore</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* فقط apiKey را از Firebase Console > Project settings > General > Your apps بردارید. */
+const firebaseConfig = {
+  apiKey: "AIzaSyDOkbx71pbPBoZ-qJpx7bTO5ITivtxq-Qw",
+  authDomain: "sedaye-gol-mohammad-maji-7dde3.firebaseapp.com",
+  projectId: "sedaye-gol-mohammad-maji-7dde3",
+  appId: "1:1070133062718:web:46415e58702aa4fd1bf56f"
+};
+const ADMIN_UID = "1aDu1QlelZQsD2qmYcUgsNQNoz03";
+const CATEGORIES = [
+"❤️ ترانه‌های عاشقانه","💔 ترانه‌های جدایی و فراق","😢 ترانه‌های غمگین و دلتنگی",
+"🤝 ترانه‌های رفاقت و دوستی","👨‍👩‍👧 ترانه‌های پدر و مادر","💍 ترانه‌های عروسی و ازدواج",
+"🌹 ترانه‌های محبت و وفاداری","🏡 ترانه‌های وطن و دوری از وطن","🎉 ترانه‌های شاد و محفلانه",
+"🎶 ترانه‌های خاطره‌انگیز","🚗 ترانه‌های مسافری","🌍 ترانه‌های غربت","👋 ترانه‌های خداحافظی"
+];
+const $ = id => document.getElementById(id);
+let auth, db, songs = [], ready = false;
+function showMsg(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="status"+(type?" "+type:"");el.classList.remove("hidden")}
+function hideMsg(id){$(id).classList.add("hidden")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCategories(selected=[]){$("categories").innerHTML=CATEGORIES.map((c,i)=>`<label class="check"><input type="checkbox" value="${i}" ${selected.includes(c)?"checked":""}>${esc(c)}</label>`).join("")}
+function selectedCategories(){return [...$("categories").querySelectorAll("input:checked")].map(x=>CATEGORIES[Number(x.value)])}
+function formData(){return {title:$("title").value.trim(),artist:$("artist").value.trim(),audioUrl:$("audioUrl").value.trim(),imageUrl:$("imageUrl").value.trim(),description:$("description").value.trim(),categories:selectedCategories(),published:$("published").checked,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}}
+function resetForm(){$("songForm").reset();$("docId").value="";$("artist").value="گل محمد مجیدی";$("published").checked=true;$("formTitle").textContent="افزودن ترانهٔ تازه";$("saveBtn").textContent="ذخیره ترانه";$("cancelEdit").classList.add("hidden");renderCategories();hideMsg("appMsg")}
+function editSong(id){const s=songs.find(x=>x.id===id);if(!s)return;$("docId").value=id;$("title").value=s.title||"";$("artist").value=s.artist||"";$("audioUrl").value=s.audioUrl||s.mp3Url||s.url||"";$("imageUrl").value=s.imageUrl||s.image||"";$("description").value=s.description||"";$("published").checked=s.published!==false;renderCategories(Array.isArray(s.categories)?s.categories:[]);$("formTitle").textContent="ویرایش ترانه";$("saveBtn").textContent="ثبت تغییرات";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function drawList(){
+ const q=$("search").value.trim().toLocaleLowerCase("fa");
+ const filtered=songs.filter(s=>[s.title,s.artist,s.description,...(s.categories||[])].join(" ").toLocaleLowerCase("fa").includes(q));
+ $("count").textContent=`${filtered.length} ترانه از ${songs.length}`;
+ if(!filtered.length){$("songList").innerHTML='<p class="hint">ترانه‌ای پیدا نشد.</p>';return}
+ $("songList").innerHTML=filtered.map(s=>`<div class="song"><div><h3>${esc(s.title||"بدون نام")}</h3><div class="meta">هنرمند: ${esc(s.artist||"—")}<br><a href="${esc(s.audioUrl||s.mp3Url||s.url||"#")}" target="_blank" rel="noopener" style="color:#d6ad54">باز کردن لینک صوتی</a></div><div class="chips">${(s.categories||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div></div><div class="songBtns"><span class="pill ${s.published===false?"off":""}">${s.published===false?"مخفی":"نمایش داده می‌شود"}</span><button class="btn ghost" data-edit="${esc(s.id)}">ویرایش</button><button class="btn danger" data-del="${esc(s.id)}">حذف</button></div></div>`).join("");
+ $("songList").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editSong(b.dataset.edit)));
+ $("songList").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>deleteSong(b.dataset.del)));
+}
+async function loadSongs(){try{const snap=await db.collection("songs").get();songs=snap.docs.map(d=>({id:d.id,...d.data()}));drawList()}catch(e){showMsg("appMsg","خواندن فهرست ناموفق بود: "+e.message,"error")}}
+async function deleteSong(id){const s=songs.find(x=>x.id===id);if(!s)return;if(!confirm(`آیا از حذف ترانهٔ «${s.title||"بدون نام"}» مطمئن هستید؟ این کار برگشت‌پذیر نیست.`))return;try{await db.collection("songs").doc(id).delete();if($("docId").value===id)resetForm();showMsg("appMsg","ترانه حذف شد.","ok");await loadSongs()}catch(e){showMsg("appMsg","حذف انجام نشد: "+e.message,"error")}}
+$("songForm").addEventListener("submit",async e=>{e.preventDefault();if(!ready)return;const data=formData();if(!data.title||!data.artist||!data.audioUrl){showMsg("appMsg","نام ترانه، هنرمند و لینک MP3 الزامی است.","error");return}if(!/^https?:\/\//i.test(data.audioUrl)){showMsg("appMsg","لینک MP3 باید با https:// یا http:// شروع شود.","error");return}
+ $("saveBtn").disabled=true;try{const id=$("docId").value;if(id){await db.collection("songs").doc(id).update(data);showMsg("appMsg","تغییرات ترانه ذخیره شد.","ok")}else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection("songs").add(data);showMsg("appMsg","ترانه با موفقیت افزوده شد.","ok")}resetForm();await loadSongs()}catch(err){showMsg("appMsg","ذخیره انجام نشد: "+err.message,"error")}finally{$("saveBtn").disabled=false}});
+$("cancelEdit").onclick=resetForm;$("refreshBtn").onclick=loadSongs;$("search").oninput=drawList;
+$("seedBtn").onclick=async()=>{
+ if(!confirm("دو ترانهٔ معرفی‌شده بررسی می‌شوند؛ اگر لینک صوتی‌شان در مجموعه songs نباشد، یک سند جدید با نام و دسته‌بندی مناسب افزوده می‌شود. ادامه می‌دهید؟"))return;
+ const seeds=[
+ {title:"دستاربندی",artist:"گل محمد مجیدی",audioUrl:"https://basepic.com/WsYBSiDv/AUD-20261106-WA0036.mp3",categories:["🎶 ترانه‌های خاطره‌انگیز"],description:"ترانهٔ دستاربندی",published:true},
+ {title:"عروسی",artist:"گل محمد مجیدی",audioUrl:"https://basepic.com/yZu8LVrB/AUD-20261104-WA0031.mp3",categories:["💍 ترانه‌های عروسی و ازدواج"],description:"ترانهٔ عروسی",published:true}
+ ];
+ try{let added=0;for(const s of seeds){const exists=songs.some(x=>(x.audioUrl||x.mp3Url||x.url)===s.audioUrl);if(!exists){s.createdAt=firebase.firestore.FieldValue.serverTimestamp();s.updatedAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection("songs").add(s);added++}}await loadSongs();showMsg("appMsg",added?`${added} ترانه افزوده شد؛ موارد تکراری دست‌نخورده ماند.`:"هر دو لینک از قبل در فهرست وجود داشتند؛ چیزی تکراری افزوده نشد.","ok")}catch(e){showMsg("appMsg","افزودن انجام نشد: "+e.message,"error")}
+};
+$("loginBtn").onclick=async()=>{hideMsg("loginMsg");if(firebaseConfig.apiKey.includes("PASTE_")){showMsg("loginMsg","ابتدا apiKey عمومی Web App را در فایل admin/index.html وارد کنید.","error");return}try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}catch(e){showMsg("loginMsg","ورود ناموفق بود: "+e.message,"error")}};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").onclick=()=>auth.signOut();
+try{
+ if(firebaseConfig.apiKey.includes("PASTE_")){showMsg("loginMsg","برای فعال شدن ورود، apiKey را طبق راهنمای README در فایل تنظیم کنید.","error")}
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+ auth.onAuthStateChanged(async user=>{
+  if(!user){ready=false;$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("logoutBtn").classList.add("hidden");return}
+  if(user.uid!==ADMIN_UID){await auth.signOut();showMsg("loginMsg","این حساب مجاز به مدیریت سایت نیست. فقط مدیر تعیین‌شده اجازهٔ ورود دارد.","error");return}
+  ready=true;$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");await loadSongs();
+ });
+}catch(e){showMsg("loginMsg","راه‌اندازی Firebase ناموفق بود: "+e.message,"error")}
+renderCategories();
+</script>
+</body>
+</html>
