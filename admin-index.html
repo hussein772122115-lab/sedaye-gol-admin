@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>پنل مدیریت | صدای گل محمد مجیدی</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172033;background:#f3f5f9}
+*{box-sizing:border-box}body{margin:0}header{background:#111827;color:white;padding:20px 16px}
+header h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#cbd5e1;font-size:13px}
+main{max-width:920px;margin:22px auto;padding:0 14px}.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #14213d0a}
+h2{font-size:18px;margin:0 0 14px}.muted{color:#64748b;font-size:13px;line-height:1.8}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;font-size:14px;background:white}
+textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:#166534;color:white}.secondary{background:#e2e8f0;color:#1e293b}.danger{background:#fee2e2;color:#991b1b}.small{padding:7px 10px;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.8;background:#eff6ff;color:#1e40af}
+.notice.error{background:#fef2f2;color:#991b1b}.notice.success{background:#f0fdf4;color:#166534}
+.song{border:1px solid #e2e8f0;border-radius:12px;padding:13px;margin-top:10px}
+.songtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.song strong{font-size:15px}.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#dcfce7;color:#166534}.tag.off{background:#f1f5f9;color:#475569}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#status{white-space:pre-wrap}
+footer{text-align:center;color:#64748b;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<header><h1>🎵 صدای گل محمد مجیدی</h1><p>پنل مدیریت آهنگ‌ها</p></header>
+<main>
+<section id="loginCard" class="card">
+<h2>ورود مدیر</h2>
+<p class="muted">با ایمیل و رمز عبور مدیر Firebase وارد شوید.</p>
+<form id="loginForm">
+<label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required>
+<div class="row" style="margin-top:15px"><button class="primary" type="submit">ورود به پنل</button></div>
+</form>
+<div id="loginMessage" class="notice hidden"></div>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<div class="songtop"><h2 style="margin:0">مدیریت آهنگ‌ها</h2><button id="logoutBtn" class="secondary small">خروج</button></div>
+<div id="status" class="notice">در حال دریافت آهنگ‌ها...</div>
+<div class="row">
+<div><label for="search">جستجوی آهنگ</label><input id="search" placeholder="نام آهنگ یا خواننده..."></div>
+<div style="align-self:end"><button id="refreshBtn" class="secondary" style="width:100%">تازه‌سازی فهرست</button></div>
+</div>
+</div>
+
+<div class="card">
+<h2 id="formTitle">افزودن آهنگ جدید</h2>
+<form id="songForm">
+<input id="songId" type="hidden">
+<label for="title">نام آهنگ *</label><input id="title" required maxlength="120" placeholder="مثلاً ترانه دستاربندی">
+<label for="artist">نام هنرمند *</label><input id="artist" required value="گل محمد مجیدی" maxlength="120">
+<label for="audioUrl">پیوند مستقیم فایل صوتی (MP3) *</label><input id="audioUrl" type="url" required placeholder="https://example.com/song.mp3">
+<label for="imageUrl">پیوند عکس آهنگ (اختیاری)</label><input id="imageUrl" type="url" placeholder="https://example.com/cover.jpg">
+<label for="categories">آلبوم یا دسته‌بندی (اختیاری)</label><input id="categories" placeholder="مثلاً شب‌های هرات">
+<label for="description">توضیحات (اختیاری)</label><textarea id="description" placeholder="توضیح کوتاه درباره آهنگ"></textarea>
+<label style="display:flex;align-items:center;gap:8px;font-weight:normal"><input id="published" type="checkbox" checked style="width:auto"> آهنگ در سایت منتشر شود</label>
+<div class="row" style="margin-top:15px">
+<button class="primary" type="submit" id="saveBtn">ذخیره آهنگ</button>
+<button class="secondary hidden" type="button" id="cancelEdit">لغو ویرایش</button>
+</div>
+</form>
+<div id="formMessage" class="notice hidden"></div>
+</div>
+
+<div class="card"><h2>فهرست آهنگ‌ها</h2><div id="songsList" class="muted">هنوز آهنگی بارگذاری نشده است.</div></div>
+</section>
+<footer>صدای گل محمد مجیدی · پنل مدیریت</footer>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDOkbx71pbPBoZ-qJpx7bTO5ITivtxq-Qw",
+  authDomain: "sedaye-gol-mohammad-maji-7dde3.firebaseapp.com",
+  projectId: "sedaye-gol-mohammad-maji-7dde3",
+  storageBucket: "sedaye-gol-mohammad-maji-7dde3.firebasestorage.app",
+  messagingSenderId: "1070133062718",
+  appId: "1:1070133062718:web:46415e58702aa4fd1bf56f",
+  measurementId: "G-J511Y9YBQC"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+const songsRef = collection(db, "songs");
+
+const $ = id => document.getElementById(id);
+const loginCard = $("loginCard"), appPanel = $("app");
+let allSongs = [];
+
+function showMessage(id, message, type="") {
+  const el = $(id); el.textContent = message; el.className = "notice" + (type ? " " + type : "");
+}
+function hideMessage(id) { $(id).classList.add("hidden"); }
+function safeText(value) { return String(value ?? ""); }
+function categoriesText(value) {
+  if (Array.isArray(value)) return value.join("، ");
+  return safeText(value);
+}
+function setLoggedIn(user) {
+  loginCard.classList.toggle("hidden", !!user);
+  appPanel.classList.toggle("hidden", !user);
+  if (user) loadSongs();
+}
+onAuthStateChanged(auth, user => setLoggedIn(user));
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); hideMessage("loginMessage");
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+    $("password").value = "";
+  } catch (err) {
+    showMessage("loginMessage", "ورود انجام نشد. ایمیل و رمز عبور را بررسی کنید. (" + err.code + ")", "error");
+  }
+});
+$("logoutBtn").addEventListener("click", () => signOut(auth));
+$("refreshBtn").addEventListener("click", loadSongs);
+$("search").addEventListener("input", renderSongs);
+
+async function loadSongs() {
+  showMessage("status", "در حال دریافت آهنگ‌ها...");
+  try {
+    const snap = await getDocs(songsRef);
+    allSongs = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    allSongs.sort((a,b) => safeText(a.title).localeCompare(safeText(b.title), "fa"));
+    showMessage("status", "تعداد آهنگ‌های ثبت‌شده: " + allSongs.length, "success");
+    renderSongs();
+  } catch (err) {
+    showMessage("status", "دریافت آهنگ‌ها ناموفق بود: " + err.code + "\nقوانین Firestore و اتصال اینترنت را بررسی کنید.", "error");
+  }
+}
+function renderSongs() {
+  const q = $("search").value.trim().toLocaleLowerCase();
+  const filtered = allSongs.filter(s => (safeText(s.title)+" "+safeText(s.artist)).toLocaleLowerCase().includes(q));
+  const host = $("songsList"); host.innerHTML = "";
+  if (!filtered.length) { host.textContent = "آهنگی پیدا نشد."; return; }
+  for (const song of filtered) {
+    const item = document.createElement("div"); item.className = "song";
+    const top = document.createElement("div"); top.className = "songtop";
+    const name = document.createElement("strong"); name.textContent = safeText(song.title) + " — " + safeText(song.artist);
+    const tag = document.createElement("span"); tag.className = "tag" + (song.published === false ? " off" : "");
+    tag.textContent = song.published === false ? "منتشر نشده" : "منتشر شده";
+    top.append(name,tag); item.append(top);
+    const details = document.createElement("div"); details.className = "muted";
+    details.textContent = "آلبوم: " + (categoriesText(song.categories) || "بدون دسته‌بندی");
+    item.append(details);
+    const actions = document.createElement("div"); actions.className = "actions";
+    const edit = document.createElement("button"); edit.className = "secondary small"; edit.textContent = "ویرایش";
+    edit.addEventListener("click", () => startEdit(song));
+    const toggle = document.createElement("button"); toggle.className = "secondary small"; toggle.textContent = song.published === false ? "انتشار" : "لغو انتشار";
+    toggle.addEventListener("click", () => togglePublish(song));
+    const del = document.createElement("button"); del.className = "danger small"; del.textContent = "حذف";
+    del.addEventListener("click", () => removeSong(song));
+    actions.append(edit,toggle,del); item.append(actions); host.append(item);
+  }
+}
+function startEdit(song) {
+  $("songId").value = song.id;
+  $("title").value = safeText(song.title);
+  $("artist").value = safeText(song.artist);
+  $("audioUrl").value = safeText(song.audioUrl);
+  $("imageUrl").value = safeText(song.imageUrl);
+  $("categories").value = categoriesText(song.categories);
+  $("description").value = safeText(song.description);
+  $("published").checked = song.published !== false;
+  $("formTitle").textContent = "ویرایش آهنگ";
+  $("saveBtn").textContent = "ذخیره تغییرات";
+  $("cancelEdit").classList.remove("hidden");
+  hideMessage("formMessage");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetForm() {
+  $("songForm").reset(); $("songId").value = ""; $("artist").value = "گل محمد مجیدی";
+  $("published").checked = true; $("formTitle").textContent = "افزودن آهنگ جدید";
+  $("saveBtn").textContent = "ذخیره آهنگ"; $("cancelEdit").classList.add("hidden");
+}
+$("cancelEdit").addEventListener("click", resetForm);
+
+$("songForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("saveBtn").disabled = true; hideMessage("formMessage");
+  const data = {
+    title: $("title").value.trim(),
+    artist: $("artist").value.trim(),
+    audioUrl: $("audioUrl").value.trim(),
+    imageUrl: $("imageUrl").value.trim(),
+    categories: $("categories").value.trim(),
+    description: $("description").value.trim(),
+    published: $("published").checked,
+    updatedAt: serverTimestamp()
+  };
+  try {
+    const id = $("songId").value;
+    if (id) await updateDoc(doc(db,"songs",id), data);
+    else await addDoc(songsRef, {...data, createdAt:serverTimestamp()});
+    showMessage("formMessage", id ? "تغییرات آهنگ ذخیره شد." : "آهنگ با موفقیت اضافه شد.", "success");
+    resetForm(); await loadSongs();
+  } catch (err) {
+    showMessage("formMessage", "ذخیره انجام نشد: " + err.code + "\nممکن است دسترسی نوشتن در قوانین Firestore بسته باشد.", "error");
+  } finally { $("saveBtn").disabled = false; }
+});
+async function togglePublish(song) {
+  try {
+    await updateDoc(doc(db,"songs",song.id), {published:song.published === false, updatedAt:serverTimestamp()});
+    await loadSongs();
+  } catch(err) { showMessage("status","تغییر وضعیت انجام نشد: "+err.code,"error"); }
+}
+async function removeSong(song) {
+  if (!confirm("آیا از حذف آهنگ «"+safeText(song.title)+"» مطمئن هستید؟ این کار برگشت‌پذیر نیست.")) return;
+  try { await deleteDoc(doc(db,"songs",song.id)); await loadSongs(); }
+  catch(err) { showMessage("status","حذف انجام نشد: "+err.code,"error"); }
+}
+</script>
+</body>
+</html>
